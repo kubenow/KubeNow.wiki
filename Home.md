@@ -2,7 +2,7 @@ Welcome to the KubeNow wiki!
 
 # Getting Started
 
-## Prerequisites 
+## Step 0: Prerequisites 
 
 ### Install provisioning tools
 There are 3 tools that you need to install on your local machine, in order to provision Kubernetes with KubeNow:
@@ -18,4 +18,8 @@ To get KubeNow please clone its repository.
 git clone https://github.com/mcapuccini/KubeNow.git
 ```
 
+## Step 1: Bootstrap Kubernetes on a host cloud
+This step depends on the cloud provider that your are going to use. Here you find a tutorial for each of the supported providers:
+
+- [Bootstrap on OpenStack](https://github.com/mcapuccini/KubeNow/wiki/Bootstrap-Kubernetes-on-OpenStack)
 
