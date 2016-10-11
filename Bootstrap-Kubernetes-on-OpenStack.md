@@ -39,7 +39,7 @@ nova image-list
 ## Step 1: Bootstrap Kubernetes
 Now we are going to provision the required virtual infrastructure in OpenStack using [Terraform](https://www.terraform.io/). This procedure will inject enough information in each instance, to independently provision itself. 
 
-Start by creating a `terraform.tfvars` file. There is a template that you can use for your convenience: `mv pterraform.tfvars.template terraform.tfvars`. In this configuration file you will need to set:
+Start by creating a `terraform.tfvars` file. There is a template that you can use for your convenience: `mv terraform.tfvars.template terraform.tfvars`. In this configuration file you will need to set:
 
 **Cluser configuration**
 - **cluster_prefix**: every resource in your tenancy will be named with this prefix
