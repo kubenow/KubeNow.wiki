@@ -37,4 +37,6 @@ nova image-list
 ```
 
 ## Step 1: Bootstrap Kubernetes
-Now we are going to provision the required virtual infrastructure in OpenStack, and p
+Now we are going to provision the required virtual infrastructure in OpenStack using [Terraform](https://www.terraform.io/). This procedure will inject enough information in each instance, to independently provision itself. 
+
+
