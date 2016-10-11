@@ -16,7 +16,7 @@ Some of this steps could be automated with Terraform, and we are thinking to do 
 ## Step 0: Build the KubeNow image (only the first time you are deploying)
 The first time you are going to deploy KubeNow, you'll have to create its cloud image. This considerably speeds up the following bootstraps, as all of the required software will already be installed on the instances.
 
-Start by creating the `packer-conf.json` file. There is a template that you can use for your convenience: `mv packer-conf.json.template`. In this configuration file you will need to set:
+Start by creating a `packer-conf.json` file. There is a template that you can use for your convenience: `mv packer-conf.json.template`. In this configuration file you will need to set:
 
 - **image_name**: the name of the image that will be created after the build (e.g. "KubeNow")
 - **source_image_name**: a Ubuntu Xenial image, already present in your tenancy
@@ -39,4 +39,24 @@ nova image-list
 ## Step 1: Bootstrap Kubernetes
 Now we are going to provision the required virtual infrastructure in OpenStack using [Terraform](https://www.terraform.io/). This procedure will inject enough information in each instance, to independently provision itself. 
 
+Start by creating a `terraform.tfvars` file. There is a template that you can use for your convenience: `mv pterraform.tfvars.template terraform.tfvars`. In this configuration file you will need to set:
+
+**Cluser configuration**
+- **cluster_prefix**: every resource in your tenancy will be named with this prefix
+- **KuberNow_image**: name of the image that you previously created using packer
+- **keypair_name**: name of a keypair already present in your OpenStack project (for ssh node access)
+- **private_network**: name of the network to fire up the instances on
+- **floating_ip_pool**: a floating IP pool name
+- **kubeadm_token**: A token that will be used by kubeadm, to bootstrap Kubernetes. You can run generate_kubetoken.sh to create a valid one.
+
+**Master configuration**
+- **master_flavor**: an instance flavor for the master
+
+**Node configuration**
+- **node_count**: number of Kubernetes nodes to be created (no floating IP needed)
+- **node_flavor**: an instance flavor for the Kubernetes nodes 
+
+**Edge configuration**
+- **edge_count**: number of egde nodes to be created
+- **edge_flavor**: an instance flavor for the edge nodes  
 
