@@ -1,4 +1,4 @@
-Welcome to the KubeNow wiki! 
+Welcome to the KubeNow wiki! This is a place where we aim to help you to provision Kubernetes, the KubeNow's way. If you are new to Kubernetes, and to cloud computing, this is going to take a while to grasp the first time. Luckily, once you get the procedure, it's going to be very quick to spawn your clusters.
 
 # Getting Started
 
