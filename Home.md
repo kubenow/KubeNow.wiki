@@ -19,7 +19,7 @@ git clone https://github.com/mcapuccini/KubeNow.git
 cd KubeNow
 ```
 
-We assume that all of the commands in this wiki are ran from the KubeNow directory.
+We assume that all of the commands in this wiki are ran in the KubeNow directory.
 
 ## Step 1: Bootstrap Kubernetes on a host cloud
 This step depends on the cloud provider that your are going to use. Here you find a tutorial for each of the supported providers:
