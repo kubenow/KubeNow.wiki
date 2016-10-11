@@ -35,3 +35,6 @@ If everything goes well, you will see the new image in the OpenStack web interfa
 ```bash
 nova image-list
 ```
+
+## Step 1: Bootstrap Kubernetes
+Now we are going to provision the required virtual infrastructure in OpenStack, and p
