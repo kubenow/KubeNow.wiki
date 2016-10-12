@@ -3,7 +3,7 @@ The [dashboard UI](http://kubernetes.io/docs/user-guide/ui/) runs on port 8001 i
 # Accessing the UI through ssh tunnelling
 
 ## Create SSH tunnels
-To securely access the UIs you can set up some ssh tunnel, running an [Ansible](https://www.ansible.com/) playbook:
+To securely access the UIs you can set up ssh tunnelling, running an [Ansible](https://www.ansible.com/) playbook:
 
 ```bash
 ansible-playbook playbooks/ui-tunnels-add.yml
