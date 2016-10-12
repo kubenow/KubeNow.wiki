@@ -21,7 +21,7 @@ OS_TENANT_NAME
 OS_AUTH_VERSION
 ```
 
-- You added your workstation's ssh public key in your tenancy
+- You added your workstation's public ssh key in your tenancy
 - You created a private network to boot your cluster nodes on, with a router that connect's it to the external network
 - You have a floating IP for each master and edge node you are going to boot (at least 2 in total)
 - You have a Ubuntu Xenial image in your tenancy
