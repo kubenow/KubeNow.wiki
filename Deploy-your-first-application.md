@@ -7,7 +7,7 @@ Start by copying the [cheese-deployent.yml](https://github.com/mcapuccini/KubeNo
 scp examples/cheese-deployment.yml ubuntu@cluster_prefix-master.somedomain.com:/home/ubuntu
 ``` 
 
-Now please ssh into the master, and substitute `yourdomain.com` with `somedomain.com`: 
+Now please ssh into the master, and substitute `yourdomain.com` with `somedomain.com` in `cheese-deployent.yml`: 
 
 ```bash
 ssh ubuntu@cluster_prefix-master.somedomain.com
