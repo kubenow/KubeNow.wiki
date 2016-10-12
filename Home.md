@@ -70,6 +70,6 @@ ansible-playbook playbooks/cloudflare-add.yml
 Congratulations! If you followed the previous steps, and you didn't get any error, your Kubernetes cluster is now up and running. You may want to continue with any of these tutorials:
 
 - [Access the Dashboard and the Traefik UIs](Access the Dashboard and the Traefik UIs)
-- Deploy your first application
+- [Deploy your first application](Deploy your first application)
 - Destroy your cluster
 
