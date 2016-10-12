@@ -71,5 +71,5 @@ Congratulations! If you followed the previous steps, and you didn't get any erro
 
 - [Access the Dashboard and the Traefik UIs](Access the Dashboard and the Traefik UIs)
 - [Deploy your first application](Deploy your first application)
-- [Destroy your cluster](Destroy the cluster)
+- [Destroy the cluster](Destroy the cluster)
 
