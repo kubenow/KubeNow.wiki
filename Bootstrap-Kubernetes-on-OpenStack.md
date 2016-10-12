@@ -39,7 +39,7 @@ Start by creating a `packer-conf.json` file. There is a template that you can us
 - **flavor**: an instance flavor to use, in order to build the image
 - **floating_ip_pool**: a floating IP pool
 
-Once you are done with your setting you are ready to build KubeNow using [Packer](https://www.packer.io/):
+Once you are done with your settings you are ready to build KubeNow using [Packer](https://www.packer.io/):
 
 ```bash
 packer build -var-file=packer-conf.json packer/build.json
@@ -75,3 +75,23 @@ Start by creating a `terraform.tfvars` file. There is a template that you can us
 - **edge_count**: number of egde nodes to be created
 - **edge_flavor**: an instance flavor for the edge nodes  
 
+Once you are done with your settings you are ready to bootstrap the cluster using [Terraform](https://www.terraform.io/):
+
+```bash
+terraform get openstack # get required modules (only the first time you deploy)
+terraform apply openstack # deploy the cluster
+```
+
+If everything goes well, something like the following will be printed:
+
+```bash
+Apply complete! Resources: X added, 0 changed, 0 destroyed.
+```
+
+To verify that each node connected to the master you can run:
+
+```bash
+ansible master -a "kubectl get nodes"
+```
+
+If all of the nodes are not yet connected and in the `Ready` state, wait a minute and try again. Keep in mind that booting the instances takes a couple of minutes.
