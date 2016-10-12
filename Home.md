@@ -55,10 +55,10 @@ mv playbooks/roles/cloudflare/vars/conf.yml.template playbooks/roles/cloudflare/
 
 In this configuration file you need to set:
 
-- *cf_mail*: the mail that you used to register your CloudFlare account
-- *cf_token*: an authentication token that you can generate from the CloudFlare web interface
-- *cf_zone*: a zone that you created in your CloudFlare account. This typically matches your domain name (e.g. yourdomain.com
-- *cf_subdomain* (optional): you can set a subdomain name for this cluster, if you don't want to use the whole domain for this purpose
+- **cf_mail**: the mail that you used to register your CloudFlare account
+- **cf_token**: an authentication token that you can generate from the CloudFlare web interface
+- **cf_zone**: a zone that you created in your CloudFlare account. This typically matches your domain name (e.g. yourdomain.com
+- **cf_subdomain** (optional): you can set a subdomain name for this cluster, if you don't want to use the whole domain for this purpose
 
 Once you are done with your settings, you can configure your DNS records by running:
 
