@@ -25,6 +25,7 @@ OS_AUTH_VERSION
 - You created a private network to boot your cluster nodes on, with a router that connect's it to the external network
 - You have a floating IP for each master and edge node you are going to boot (at least 2 in total)
 - You have a Ubuntu Xenial image in your tenancy
+- You set up the default security group to allow ingress traffic on port 80 and port 22
 
 Some of this steps could be automated with Terraform, and we are thinking to do this in the future. However, some user may feel like having control over these steps, and we are looking forward to your opinion about that. Unlikely, Terraform doesn't support conditional resource allocation yet, so we need to choose either an automatic or semi-automatic approach.
 
