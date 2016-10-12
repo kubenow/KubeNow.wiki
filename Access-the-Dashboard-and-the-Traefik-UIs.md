@@ -1,0 +1,1 @@
+The [dashboard UI](http://kubernetes.io/docs/user-guide/ui/) runs on port 8001 in the master node, and the [Trafik](https://traefik.io/) UI runs on port 8080 of each edge node. For security reasons, we discourage you to open such ports in your cloud provider, to directly access the UIs.
