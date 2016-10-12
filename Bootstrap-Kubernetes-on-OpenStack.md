@@ -83,7 +83,7 @@ terraform get openstack # get required modules (only the first time you deploy)
 terraform apply openstack # deploy the cluster
 ```
 
-If everything goes well, something like the following will be printed:
+If everything goes well, something like the following message will be printed:
 
 ```bash
 Apply complete! Resources: X added, 0 changed, 0 destroyed.
@@ -97,4 +97,4 @@ ansible master -a "kubectl get nodes"
 
 If all of the nodes are not yet connected and in the `Ready` state, wait a minute and try again. Keep in mind that booting the instances takes a couple of minutes.
 
-Good! Now you have the core components of Kubernetes up and running. You are now ready to [install the add-ons](https://github.com/mcapuccini/KubeNow/wiki#step-2-install-add-ons).
+Good! Now you have the core components of Kubernetes up and running, and you are ready to [install the add-ons](https://github.com/mcapuccini/KubeNow/wiki#step-2-install-add-ons).
