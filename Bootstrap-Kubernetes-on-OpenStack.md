@@ -62,7 +62,7 @@ Start by creating a `terraform.tfvars` file. There is a template that you can us
 - **keypair_name**: name of a keypair already present in your OpenStack project (for ssh node access)
 - **private_network**: name of the network to fire up the instances on
 - **floating_ip_pool**: a floating IP pool name
-- **kubeadm_token**: A token that will be used by kubeadm, to bootstrap Kubernetes. You can run generate_kubetoken.sh to create a valid one.
+- **kubeadm_token**: A token that will be used by kubeadm, to bootstrap Kubernetes. You can run `generate_kubetoken.sh` to create a valid one.
 
 **Master configuration**
 - **master_flavor**: an instance flavor for the master
