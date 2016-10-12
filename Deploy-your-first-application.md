@@ -17,7 +17,7 @@ sed -i 's/yourdomain.com/somedomain.com/g' cheese-deployment.yml
 Finally, deploy the application using [kubectl](http://kubernetes.io/docs/user-guide/kubectl-overview/):
 
 ```bash
-kubectl deploy -f cheese-deployment.yml
+kubectl apply -f cheese-deployment.yml
 ```
 
 If everything goes well you should see some front-ends and back-ends showing up on the [Traefik UI](https://github.com/mcapuccini/KubeNow/wiki/Access-the-Dashboard-and-the-Traefik-UIs#create-ssh-tunnels), and you should be able to access the services at:
