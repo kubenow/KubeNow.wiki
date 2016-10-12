@@ -20,7 +20,7 @@ Finally, deploy the application using [kubectl](http://kubernetes.io/docs/user-g
 kubectl apply -f cheese-deployment.yml
 ```
 
-If everything goes well you should see some front-ends and back-ends showing up on the [Traefik UI](https://github.com/mcapuccini/KubeNow/wiki/Access-the-Dashboard-and-the-Traefik-UIs#create-ssh-tunnels), and you should be able to access the services at:
+If everything goes well you should see some front-ends and back-ends showing up in the [Traefik UI](https://github.com/mcapuccini/KubeNow/wiki/Access-the-Dashboard-and-the-Traefik-UIs#create-ssh-tunnels), and you should be able to access the services at:
  
 - http://stilton.somedomain.com
 - http://cheddar.somedomain.com
