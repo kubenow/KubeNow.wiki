@@ -6,6 +6,21 @@ In this tutorial we assume that:
 source project-openrc.sh
 ```
 
+Every OpenStack installation it's a bit different, and the RC file you get to download for the interface might be incomplete. Please make sure that all of these environment variables are set in the RC file:
+
+```bash
+OS_USERNAME
+OS_PASSWORD
+OS_AUTH_URL
+OS_USER_DOMAIN_ID
+OS_DOMAIN_ID
+OS_REGION_NAME
+OS_PROJECT_ID
+OS_TENANT_ID
+OS_TENANT_NAME
+OS_AUTH_VERSION
+```
+
 - You added your workstation's ssh public key in your tenancy
 - You created a private network to boot your cluster nodes on, with a router that connect's it to the external network
 - You have a floating IP for each master and edge node you are going to boot (at least 2 in total)
@@ -21,7 +36,7 @@ Start by creating a `packer-conf.json` file. There is a template that you can us
 - **image_name**: the name of the image that will be created after the build (e.g. "KubeNow")
 - **source_image_name**: a Ubuntu Xenial image, already present in your tenancy
 - **network**: the ID of a private network, already present in your tenancy
-- **flavor**: a instance flavor to use, in order to build the image
+- **flavor**: an instance flavor to use, in order to build the image
 - **floating_ip_pool**: a floating IP pool
 
 Once you are done with your setting you are ready to build KubeNow using [Packer](https://www.packer.io/):
