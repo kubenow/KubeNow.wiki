@@ -67,7 +67,7 @@ ansible-playbook playbooks/cloudflare-add.yml
 ```
 
 ### Next steps
-Congratulations! If you followed the previous steps, and you didn't get any error, your Kubernetes cluster is now up and running. You now may want to continue with any of these tutorials:
+Congratulations! If you followed the previous steps, and you didn't get any error, your Kubernetes cluster is now up and running. You may want to continue with any of these tutorials:
 
 - Access the admin UIs
 - Deploy your first application
