@@ -47,4 +47,4 @@ If you are not running the tunnels on the default ports, you need to specify the
 ansible-playbook -e "dashboard_port=6001" -e "traefik_port_base=70" playbooks/ui-tunnels-rm.yml
 ```
 
-**N.B.** If you destroy and create a new cluster before you run this, the informations about the previous deployment will be overwritten, and you will have to delete the SSH tunnels manually.
+**N.B.** If you destroy and recreate the cluster before you run this, the informations about the previous deployment will be overwritten, and you will have to delete the SSH tunnels manually.
