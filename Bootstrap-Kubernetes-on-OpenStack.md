@@ -23,7 +23,7 @@ OS_AUTH_VERSION
 
 - You added your workstation's public ssh key in your tenancy
 - You created a private network to boot your cluster nodes on, with a router that connect's it to the external network
-- You have a floating IP for each master and edge node you are going to boot (at least 2 in total)
+- You have a floating IP quota that allows to allocate a public IP for each master and edge node (at least 2 in total)
 - You have a Ubuntu Xenial image in your tenancy
 - You set up the default security group to allow ingress traffic on port 80 and port 22
 
