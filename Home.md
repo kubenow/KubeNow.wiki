@@ -26,3 +26,4 @@ This step depends on the cloud provider that your are going to use. Here you fin
 
 - [Bootstrap on OpenStack](https://github.com/mcapuccini/KubeNow/wiki/Bootstrap-Kubernetes-on-OpenStack)
 
+## Step 2: Install add-ons
