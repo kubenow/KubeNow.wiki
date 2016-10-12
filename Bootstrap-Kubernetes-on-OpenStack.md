@@ -95,3 +95,5 @@ ansible master -a "kubectl get nodes"
 ```
 
 If all of the nodes are not yet connected and in the `Ready` state, wait a minute and try again. Keep in mind that booting the instances takes a couple of minutes.
+
+Good! Now you have the core components of Kubernetes up and running. You are now ready to complete the setup following the next steps.
