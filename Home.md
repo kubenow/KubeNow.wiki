@@ -43,8 +43,27 @@ The [add-ons.yml](https://github.com/mcapuccini/KubeNow/blob/master/playbooks/ad
 If you are just making your first steps with Kubernetes, this deployment is what we recommend. However, if you'd like a lighter Kubernetes installation you can comment out the `dashboard` and the `traefik` roles before running the previous playbook. When you comment out `traefik` the edge nodes will act as regular Kubernetes nodes. 
 
 ## Step 2: Configure DNS records 
-The edge nodes act as getaways to access some service running in the Kubernetes nodes. Typically, you want the end user to access your services through a domain name. One option is to manually configure the DNS services, for a domain name, to load balance the requests among the edge nodes. However, doing this for each deployment can be tedious, and and prone to configuration errors. Hence, we recommend to sign up for a free account on [CluodFlare](https://www.cloudflare.com/), that you can use as dynamic DNS service for your domain name.
+The edge nodes act as getaways to access some services running in the Kubernetes nodes. Typically, you want the end user to access your services through a domain name. One option is to manually configure the DNS services, for a domain name, to load balance the requests among the edge nodes. However, doing this for each deployment can be tedious, and and prone to configuration errors. Hence, we recommend to sign up for a free account on [CluodFlare](https://www.cloudflare.com/), that you can use as dynamic DNS service for your domain name.
 
 ### Automatic configuration using CloudFlare
 
-Start by creating a `playbooks/roles/cloudflare/vars/conf.yml` configuration file. There is a template file that you can use for your convenience `mv playbooks/roles/cloudflare/vars/conf.yml.template playbooks/roles/cloudflare/vars/conf.yml`.
+Start by creating a `playbooks/roles/cloudflare/vars/conf.yml` configuration file. There is a template file that you can use for your convenience: 
+
+```
+mv playbooks/roles/cloudflare/vars/conf.yml.template playbooks/roles/cloudflare/vars/conf.yml
+```
+
+In this configuration file you need to set:
+
+- *cf_mail*: the mail that you used to register your CloudFlare account
+- *cf_token*: an authentication token that you can generate from the CloudFlare web interface
+- *cf_zone*: a zone that you created in your CloudFlare account. This typically matches your domain name (e.g. yourdomain.com
+- *cf_subdomain* (optional): you can set a subdomain name for this cluster, if you don't want to use the whole domain for this purpose
+
+Once you are done with your settings, you can configure your DNS records by running:
+
+```bash
+ansible-playbook playbooks/cloudflare-add.yml
+```
+
+
