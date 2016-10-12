@@ -10,5 +10,5 @@ If everything goes well, you should be able to access the UIs at:
 
 - **Kubernetes Dashboard**: [http://localhost:8001/ui](http://localhost:8001/ui)
 - **Traefik Dashboard for edge node 00**: [http://localhost:9000](http://localhost:9000)
-- **Traefik Dashboard for edge node 01**: [http://localhost:9000](http://localhost:9001)
+- **Traefik Dashboard for edge node 01**: [http://localhost:9001](http://localhost:9001)
 - **Traefik Dashboard for edge node XX**: http://localhost:90XX
