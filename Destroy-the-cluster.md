@@ -15,7 +15,7 @@ To remove the DNS records form your [CloudFlare](https://www.cloudflare.com/) ac
 ansible-playbook playbooks/cloudflare-rm.yml
 ```
 
-**N.B.** If you create a new cluster before you run the previous command, the informations about the previous deployment will be overwritten, and you will have to remove the DNS records manually.
+**N.B.** If you create a new cluster before you run this, the informations about the previous deployment will be overwritten, and you will have to remove the DNS records manually.
 
 ## Remove known hosts fingerprints
 In order to avoid tedious SSH errors when the public IPs will be reused by other VMs, you can remove the known host fingerprints for the instances you just destroyed. To do so, please run:
@@ -24,4 +24,4 @@ In order to avoid tedious SSH errors when the public IPs will be reused by other
 ansible-playbook playbooks/knownhosts-rm.yml
 ```
 
-**N.B.** If you create a new cluster before you run the previous command, the informations about the previous deployment will be overwritten, and you will have to remove the known hosts fingerprints manually.
+**N.B.** If you create a new cluster before you run this, the informations about the previous deployment will be overwritten, and you will have to remove the known hosts fingerprints manually.
