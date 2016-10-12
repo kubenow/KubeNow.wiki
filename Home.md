@@ -27,3 +27,17 @@ This step depends on the cloud provider that your are going to use. Here you fin
 - [Bootstrap on OpenStack](https://github.com/mcapuccini/KubeNow/wiki/Bootstrap-Kubernetes-on-OpenStack)
 
 ## Step 2: Install add-ons
+
+If you completed the previous steps, you should have a core Kubernetes cluster up and running, on your cloud provider. **Your cluster is not ready to be used yet**. You can finish the installation running the [add-ons.yml](https://github.com/mcapuccini/KubeNow/blob/master/playbooks/add-ons.yml) playbook, using [Ansible](https://www.ansible.com/):
+
+```bash
+ansible-playbook playbooks/add-ons.yml
+```
+
+The [add-ons.yml](https://github.com/mcapuccini/KubeNow/blob/master/playbooks/add-ons.yml) playbook installs:
+
+ - [Weave](https://www.weave.works/) networking
+ - [Traefik](https://traefik.io/) HTTP reverse proxy and load balancer
+ - [Kubernetes Dashboard](http://kubernetes.io/docs/user-guide/ui/)
+
+If you are just making your first steps with Kubernetes, this deployment is what we recommend. However, if you'd like a lighter Kubernetes installation you can comment out the `dashboard` and the `traefik` roles before running the previous playbook. When you comment out `traefik` the edge nodes will act as regular Kubernetes nodes. 
