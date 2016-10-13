@@ -32,8 +32,8 @@ Some of this steps could be automated with Terraform, and we are thinking to do 
 ## Step 0: Build the KubeNow image (only the first time you are deploying)
 The first time you are going to deploy KubeNow, you'll have to create its cloud image. This considerably speeds up the following bootstraps, as all of the required software will already be installed on the instances.
 
-Start by creating a `packer-conf.json` file. There is a template that you can use for your convenience: `mv packer-conf.json.template`. In this configuration file you will need to set:
-
+Start by creating a `packer-conf.json` file. There is a template that you can use for your convenience: `mv packer-conf.json.template packer-conf.json`. In this configuration file you will need to set:
+ 
 - **image_name**: the name of the image that will be created after the build (e.g. "KubeNow")
 - **source_image_name**: a Ubuntu Xenial image, already present in your tenancy
 - **network**: the ID of a private network, already present in your tenancy
