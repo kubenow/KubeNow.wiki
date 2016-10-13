@@ -1,6 +1,6 @@
 ## Prerequisites
 In this tutorial we assume that:
-- You downloaded and sourced the OpenStack RC file for your tenancy
+- You have downloaded and sourced the OpenStack RC file for your tenancy
 
 ```bash
 source project-openrc.sh
