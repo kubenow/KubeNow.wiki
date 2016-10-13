@@ -69,7 +69,7 @@ Start by creating a `terraform.tfvars` file. There is a template that you can us
 - **master_flavor**: an instance flavor for the master
 
 **Node configuration**
-- **node_count**: number of Kubernetes nodes to be created (no floating IP is needed for these modes)
+- **node_count**: number of Kubernetes nodes to be created (no floating IP is needed for these nodes)
 - **node_flavor**: an instance flavor for the Kubernetes nodes 
 
 **Edge configuration**
