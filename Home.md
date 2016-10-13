@@ -17,6 +17,7 @@ To get KubeNow please clone its repository.
 ```bash
 git clone https://github.com/mcapuccini/KubeNow.git
 cd KubeNow
+git checkout v0.0.1-beta1
 ```
 
 We assume that all of the commands in this wiki are being run in the KubeNow directory.
