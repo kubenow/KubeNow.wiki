@@ -27,7 +27,7 @@ OS_AUTH_VERSION
 - You have a Ubuntu 16.04 (Xenial) image in your tenancy
 - You set up the default security group to allow ingress traffic on port 80 and port 22
 
-Some of this steps could be automated with Terraform, and we are thinking to do this in the future. However, some user may feel like having control over these steps, and we are looking forward to hear your opinion about that. Unlikely, Terraform doesn't support conditional resource allocation yet, so we need to choose either an automatic or semi-automatic approach.
+Some of this steps could be automated with Terraform, and we are thinking to do this in the future. However, some user may feel like having control over these steps, and we are looking forward to hear your opinion about that. Unfortunately, Terraform doesn't support conditional resource allocation yet, so we need to choose either an automatic or semi-automatic approach.
 
 ## Step 0: Build the KubeNow image (only the first time you are deploying)
 The first time you are going to deploy KubeNow, you'll have to create its cloud image. This considerably speeds up the following bootstraps, as all of the required software will already be installed on the instances.
