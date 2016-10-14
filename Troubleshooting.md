@@ -1,6 +1,6 @@
 Here we are listing some of the most useful logging/debug commands that could help you finding issues when trying to deploy with KubeNow.
 
-## Error from Terraform while provisioning
+### Error from Terraform while provisioning
 It you are having problems with Terraform, sometimes the terraform saved state files or cached Terraform modules are out of sync with your infrastructure, destroy your nodes manually in your tenancy and remove all state files and cached modules:
 ```
 .terraform/ # remove this directory
@@ -8,12 +8,12 @@ terraform.tfstate # remove this file
 terraform.tfstate.backup # remove this file
 ```
 
-## Bootstrap on OpenStack
+### Bootstrap on OpenStack
 
 If you are unable to get a Ready status from the nodes with `ansible master -a "kubectl get nodes"` the nodes might not have started all right.
 
-```bash
 **List the startup and installation logs of a node:**
+```bash
 # first get a list of node id:s
 nova list
 
