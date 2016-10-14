@@ -21,15 +21,14 @@ nova list
 nova console-log <id of node of interest>
 ```
 
-## Listing the host names and ip numbers
-
+### Listing the host names and ip numbers
 ```bash
 # The bootstrap step should create an inventory list being used by Ansible,
 # this inventory contains host-names and ip numbers
 cat inventory
 ```
 
-## Kubernetes debug
+### Kubernetes debug
 
 Some frequently used commands to list the status and logs of kubernetes:
 
@@ -42,21 +41,14 @@ kubectl get pods --namespace=kube-system
 ansible <your-master-name-or-ip> -a "kubectl get nodes"
 ```
 
-
-
-
+### Problems connecting with SSH to the nodes
 
 Is your OpenStack ssh key added to your local keyring
 ssh-add my_openstack_keypair_private_key
 
 Connect to the nodes with ssh:
 
-One way to run commands on the nodes is using Ansible
-
-Check the startup and installation logs of the nodes when deployed with therraform
-
 - Is there some errors whe
-
 
 
 Is the ssh key 
