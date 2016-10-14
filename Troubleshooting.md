@@ -14,7 +14,7 @@ If you are unable to get a Ready status from the nodes with `ansible master -a "
 
 _List the startup and installation logs of a node:_
 ```bash
-# first get a list of node id:s
+# first get a list of node id:s and ip:s
 nova list
 
 # then show console output from node of interest
