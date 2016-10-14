@@ -97,4 +97,6 @@ ansible master -a "kubectl get nodes"
 
 If all of the nodes are not yet connected and in the `Ready` state, wait a minute and try again. Keep in mind that booting the instances takes a couple of minutes.
 
+If not? Check the Troubleshooting pages.
+
 Good! Now you have the core components of Kubernetes up and running, and you are ready to [install the add-ons](https://github.com/mcapuccini/KubeNow/wiki#step-2-install-add-ons).
