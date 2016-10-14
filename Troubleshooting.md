@@ -8,6 +8,14 @@ terraform.tfstate # remove this file
 terraform.tfstate.backup # remove this file
 ```
 
+### Problems connecting with SSH to the nodes
+
+- Is your OpenStack ssh key added to your local keyring
+```bash
+ssh-add my_openstack_keypair_private_key
+```
+- Have your nodes booted OK see below "Logs from Bootstrapped nodes on OpenStack"
+
 ### Logs from Bootstrapped nodes on OpenStack
 
 If you are unable to get a status from the nodes with `ansible master -a "kubectl get nodes"` the nodes might not have started all right.
@@ -56,15 +64,3 @@ ansible <your-master-name-or-ip> -a "journalctl -r -u kubelet"
 ```
 
 For a complete guide of kubectl, [http://kubernetes.io/docs/user-guide/kubectl-cheatsheet/](http://kubernetes.io/docs/user-guide/kubectl-cheatsheet/)
-
-### Problems connecting with SSH to the nodes
-
-Is your OpenStack ssh key added to your local keyring
-ssh-add my_openstack_keypair_private_key
-
-Connect to the nodes with ssh:
-
-- Is there some errors whe
-
-
-Is the ssh key 
