@@ -1,7 +1,7 @@
 Here we are listing some of the most useful logging/debug commands that could help you finding issues when trying to deploy with KubeNow.
 
 ## Error from Terraform while provisioning
-It you are having problems with terraform, one usual problem is that the terraform saved state files are out of sync with your infrastructure, destroy your nodes manually in your tenancy and remove all state files and cached modules:
+It you are having problems with Terraform, sometimes the terraform saved state files or cached Terraform modules are out of sync with your infrastructure, destroy your nodes manually in your tenancy and remove all state files and cached modules:
 ```
 .terraform/ # remove this directory
 terraform.tfstate # remove this file
@@ -10,7 +10,7 @@ terraform.tfstate.backup # remove this file
 
 ## Bootstrap on OpenStack
 
-If you ane not able to connect the nodes with `ansible master -a "kubectl get nodes"` the nodes might not have started alright.
+If you are unable to get a Ready status from the nodes with `ansible master -a "kubectl get nodes"` the nodes might not have started all right.
 
 ```bash
 **List the startup and installation logs of a node:**
@@ -21,33 +21,29 @@ nova list
 nova console-log <id of node of interest>
 ```
 
+## Listing the host names and ip numbers
 
-ansible master -a "kubectl get nodes"
+```bash
+# The bootstrap step should create an inventory list being used by Ansible,
+# this inventory contains host-names and ip numbers
+cat inventory
+```
 
-If all of the nodes are not yet connected and in the Ready state, wait a minute and try again. Keep in mind that booting the instances takes a couple of minutes.
+## Kubernetes debug
 
-To list your nodes ip and id numbers:
+Some frequently used commands to list the status and logs of kubernetes:
+
+**List kubernetes pods on your master node**
+```bash
+# if you are connected to the node via ssh:
+kubectl get pods --namespace=kube-system
+
+# via Ansible on your local computer
+ansible <your-master-name-or-ip> -a "kubectl get nodes"
+```
 
 
 
-To see log (boot and install log) on your nodes:
-
-# get list of node id:s
-nova list
-
-
-
-General 1. are the nodes up and running
-
-OpenStack
-Are the nodes up and running
-
-Not able to connect to the master node:
-
-List the nodes and their ip-numbers on OpenStack:
-nova list
-
-List the startup and installation logs of a node:
 
 
 Is your OpenStack ssh key added to your local keyring
