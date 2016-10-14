@@ -14,7 +14,7 @@ _Is your OpenStack ssh key added to your local keyring_
 ```bash
 ssh-add my_openstack_keypair_private_key
 ```
-_Did your nodes boot OK? Check 'Logs from Bootstrapped nodes on OpenStack'_
+_Did your nodes boot OK? See below -_'Logs from Bootstrapped nodes on OpenStack'_
 
 ### Logs from Bootstrapped nodes on OpenStack
 
