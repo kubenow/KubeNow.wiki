@@ -66,7 +66,7 @@ In this configuration file you need to set:
 Once you are done with your settings, you can configure your DNS records by running:
 
 ```bash
-# **NOTE Ansible version 2.1 or later is needed**
+# NOTE Ansible version 2.1 or later is needed
 ansible-playbook playbooks/cloudflare-add.yml
 ```
 
