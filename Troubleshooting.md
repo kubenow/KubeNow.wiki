@@ -35,11 +35,27 @@ Some frequently used commands to list the status and logs of kubernetes:
 _List kubernetes pods on your master node_
 ```bash
 # if you are connected to the node via ssh:
-kubectl get pods --namespace=kube-system
+kubectl get pods --all-namespaces
 
-# via Ansible on your local computer
-ansible <your-master-name-or-ip> -a "kubectl get nodes"
+# with Ansible you can execute a command on a node and get the output to your local computer
+ansible <your-master-name-or-ip> -a "kubectl get pods --all-namespaces"
 ```
+_Describe status of a specific pod on your master node_
+```bash
+kubectl describe pod <pod id> --all-namespaces
+
+# with Ansible you can execute a command on a node and get the output to your local computer
+ansible <your-master-name-or-ip> -a "kubectl describe pod <pod id> --all-namespaces"
+```
+_Get the service log for kubernetes_
+```bash
+sudo journalctl -r -u kubelet
+
+# with Ansible you can execute a command on a node and get the output to your local computer
+ansible <your-master-name-or-ip> -a "journalctl -r -u kubelet"
+```
+
+For a complete guide of kubectl, [http://kubernetes.io/docs/user-guide/kubectl-cheatsheet/](http://kubernetes.io/docs/user-guide/kubectl-cheatsheet/)
 
 ### Problems connecting with SSH to the nodes
 
