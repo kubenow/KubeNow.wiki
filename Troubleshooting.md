@@ -10,11 +10,11 @@ terraform.tfstate.backup # remove this file
 
 ### Problems connecting with SSH to the nodes
 
-- Is your OpenStack ssh key added to your local keyring
+_Is your OpenStack ssh key added to your local keyring_
 ```bash
 ssh-add my_openstack_keypair_private_key
 ```
-- Did your nodes boot OK? Check "Logs from Bootstrapped nodes on OpenStack"
+_Did your nodes boot OK? Check "Logs from Bootstrapped nodes on OpenStack"_
 
 ### Logs from Bootstrapped nodes on OpenStack
 
