@@ -8,9 +8,9 @@ terraform.tfstate # remove this file
 terraform.tfstate.backup # remove this file
 ```
 
-### Bootstrap on OpenStack
+### Logs from Bootstrapped nodes on OpenStack
 
-If you are unable to get a Ready status from the nodes with `ansible master -a "kubectl get nodes"` the nodes might not have started all right.
+If you are unable to get a status from the nodes with `ansible master -a "kubectl get nodes"` the nodes might not have started all right.
 
 _List the startup and installation logs of a node:_
 ```bash
