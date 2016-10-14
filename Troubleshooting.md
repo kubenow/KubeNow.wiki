@@ -12,7 +12,7 @@ terraform.tfstate.backup # remove this file
 
 If you are unable to get a Ready status from the nodes with `ansible master -a "kubectl get nodes"` the nodes might not have started all right.
 
-**List the startup and installation logs of a node:**
+_List the startup and installation logs of a node:_
 ```bash
 # first get a list of node id:s
 nova list
@@ -32,7 +32,7 @@ cat inventory
 
 Some frequently used commands to list the status and logs of kubernetes:
 
-**List kubernetes pods on your master node**
+_List kubernetes pods on your master node_
 ```bash
 # if you are connected to the node via ssh:
 kubectl get pods --namespace=kube-system
