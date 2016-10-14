@@ -14,7 +14,7 @@ terraform.tfstate.backup # remove this file
 ```bash
 ssh-add my_openstack_keypair_private_key
 ```
-- Have your nodes booted OK see below "Logs from Bootstrapped nodes on OpenStack"
+- Did your nodes boot OK? Check "Logs from Bootstrapped nodes on OpenStack"
 
 ### Logs from Bootstrapped nodes on OpenStack
 
