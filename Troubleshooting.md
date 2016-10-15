@@ -69,4 +69,4 @@ sudo journalctl -r -u kubelet
 ansible master -a "journalctl -r -u kubelet"
 ```
 
-For a complete guide of kubectl, [http://kubernetes.io/docs/user-guide/kubectl-cheatsheet/](http://kubernetes.io/docs/user-guide/kubectl-cheatsheet/)
+For a complete guide of kubectl: [http://kubernetes.io/docs/user-guide/kubectl-cheatsheet/](http://kubernetes.io/docs/user-guide/kubectl-cheatsheet/)
