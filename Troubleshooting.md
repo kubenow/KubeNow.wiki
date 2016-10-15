@@ -44,7 +44,7 @@ cat inventory
 ### Kubernetes Debug
 Some frequently used commands to list the status and logs of kubernetes:
 
-_List kubernetes pods on your master node_
+_List kubernetes pods_
 ```bash
 # If you are logged into the node via SSH:
 kubectl get pods --all-namespaces
