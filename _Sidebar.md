@@ -1,6 +1,6 @@
-* Home
-* Access the Dashboard and the Traefik UIs
-* Bootstrap Kubernetes on OpenStack
-* Deploy your first application
-* Destroy the cluster
-* Troubleshooting
+* [Home](Home)
+* [Access the Dashboard and the Traefik UIs](Access the Dashboard and the Traefik UIs)
+* [Bootstrap Kubernetes on OpenStack](Bootstrap Kubernetes on OpenStack)
+* [Deploy your first application](Deploy your first application)
+* [Destroy the cluster](Destroy the cluster)
+* [Troubleshooting](Troubleshooting)
