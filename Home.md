@@ -36,7 +36,7 @@ ansible-playbook playbooks/add-ons.yml
 ```
 And then you can check that all pods are running:
 ```bash
-ansible master -a "kubectl describe pod <pod id> --all-namespaces"
+ansible master -a "kubectl get pods --all-namespaces"
 ```
 
 The [add-ons.yml](https://github.com/mcapuccini/KubeNow/blob/master/playbooks/add-ons.yml) playbook installs:
