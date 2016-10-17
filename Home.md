@@ -34,11 +34,6 @@ If you completed the previous steps, you should have a core Kubernetes cluster u
 ```bash
 ansible-playbook playbooks/add-ons.yml
 ```
-And then you can check that all pods are running:
-```bash
-ansible master -a "kubectl get pods --all-namespaces"
-```
-
 The [add-ons.yml](https://github.com/mcapuccini/KubeNow/blob/master/playbooks/add-ons.yml) playbook installs:
 
  - [Weave](https://www.weave.works/) networking
@@ -48,6 +43,11 @@ The [add-ons.yml](https://github.com/mcapuccini/KubeNow/blob/master/playbooks/ad
 If you are just making your first steps with Kubernetes, this deployment is what we recommend. However, if you'd like a lighter Kubernetes installation you can comment out the `dashboard` and the `traefik` roles before running the previous playbook. When you comment out `traefik` the edge nodes will act as regular Kubernetes nodes. 
 
 This software installation with Ansible is only needed on the master and edge nodes, on the worker nodes everything needed is already on the image built with Packer. Since the workers does not need additional software installed with Ansible, they do not need to have public ip's.
+
+You can check that all pods are running:
+```bash
+ansible master -a "kubectl get pods --all-namespaces"
+```
 
 ## Step 3: Configure DNS records 
 The edge nodes act as getaways to access some services running in the Kubernetes nodes. Typically, you want the end user to access your services through a domain name. One option is to manually configure the DNS services, for a domain name, to load balance the requests among the edge nodes. However, doing this for each deployment can be tedious, and and prone to configuration errors. Hence, we recommend to sign up for a free account on [CluodFlare](https://www.cloudflare.com/), that you can use as dynamic DNS service for your domain name.
