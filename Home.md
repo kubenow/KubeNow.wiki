@@ -44,7 +44,7 @@ If you are just making your first steps with Kubernetes, this deployment is what
 
 This software installation with Ansible is only needed on the master and edge nodes, on the worker nodes everything needed is already on the image built with Packer. Since the workers does not need additional software installed with Ansible, they do not need to have public ip's.
 
-You can check that all pods are running:
+You can check that all add-on pods are running:
 ```bash
 ansible master -a "kubectl get pods --all-namespaces"
 ```
