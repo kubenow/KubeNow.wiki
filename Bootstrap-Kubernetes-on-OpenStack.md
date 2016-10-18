@@ -1,11 +1,38 @@
 ## Prerequisites
 In this tutorial we assume that:
-- You have downloaded a service account file for your GCE project (Api manager > Credentials > Create credentials > Service account key)
+- You have downloaded and sourced the OpenStack RC file for your tenancy
+
+```bash
+source project-openrc.sh
+```
+
+Every OpenStack installation it's a bit different, and the RC file you get to download for the interface might be incomplete. Please make sure that all of these environment variables are set in the RC file:
+
+```bash
+OS_USERNAME
+OS_PASSWORD
+OS_AUTH_URL
+OS_USER_DOMAIN_ID
+OS_DOMAIN_ID
+OS_REGION_NAME
+OS_PROJECT_ID
+OS_TENANT_ID
+OS_TENANT_NAME
+OS_AUTH_VERSION
+```
+
+- You added your workstation's public ssh key in your tenancy
+- You created a private network to boot your cluster nodes on, with a router that connect's it to the external network
+- You have a floating IP quota that allows to allocate a public IP for each master and edge node (at least 2 in total)
+- You have a Ubuntu 16.04 (Xenial) image in your tenancy
+- You set up the default security group to allow ingress traffic on port 80 and port 22
+
+Some of this steps could be automated with Terraform, and we are thinking to do this in the future. However, some user may feel like having control over these steps, and we are looking forward to hear your opinion about that. Unfortunately, Terraform doesn't support conditional resource allocation yet, so we need to choose either an automatic or semi-automatic approach.
 
 ## Step 0: Build the KubeNow image (only the first time you are deploying)
 The first time you are going to deploy KubeNow, you'll have to create its cloud image. This considerably speeds up the following bootstraps, as all of the required software will already be installed on the instances.
 
-Start by creating a `packer-conf.json` file. There is a template that you can use for your convenience: `cp packer-conf.json.template packer-conf.json`. In this configuration file you will need to set:
+Start by creating a `packer-conf.json` file. There is a template that you can use for your convenience: `mv packer-conf.json.template packer-conf.json`. In this configuration file you will need to set:
  
 - **image_name**: the name of the image that will be created after the build (e.g. "KubeNow")
 - **source_image_name**: a Ubuntu Xenial image, already present in your tenancy
