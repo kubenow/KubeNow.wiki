@@ -43,15 +43,15 @@ Start by creating a `terraform.tfvars` file. There is a template that you can us
 - **ssh_user**: the ssh user that will log on to the nodes (e.g. "ubuntu")
 
 **Master configuration**
-- **master_flavor**: an instance flavor for the master
+- **master_flavor**: an instance flavor for the master (e.g. "n1-standard-1")
 
 **Node configuration**
-- **node_count**: number of Kubernetes nodes to be created (no floating IP is needed for these nodes)
-- **node_flavor**: an instance flavor for the Kubernetes nodes 
+- **node_count**: number of Kubernetes nodes to be created
+- **node_flavor**: an instance flavor for the Kubernetes nodes (e.g. "n1-standard-1")
 
 **Edge configuration**
 - **edge_count**: number of egde nodes to be created
-- **edge_flavor**: an instance flavor for the edge nodes
+- **edge_flavor**: an instance flavor for the edge nodes (e.g. "n1-standard-1")
 
 **All nodes**
 - **disk_size**: nodes disk size in GB
