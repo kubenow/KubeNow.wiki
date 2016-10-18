@@ -26,17 +26,21 @@ gcloud compute images list
 ```
 
 ## Step 1: Bootstrap Kubernetes
-Now we are going to provision the required virtual infrastructure in OpenStack using [Terraform](https://www.terraform.io/). This procedure will inject enough information in each instance, to independently provision itself. 
+Now we are going to provision the required virtual infrastructure in Google Cloud using [Terraform](https://www.terraform.io/). This procedure will inject enough information in each instance, to independently provision itself. 
 
-Start by creating a `terraform.tfvars` file. There is a template that you can use for your convenience: `mv terraform.tfvars.template terraform.tfvars`. In this configuration file you will need to set:
+Start by creating a `terraform.tfvars` file. There is a template that you can use for your convenience: `mv terraform.tfvars.gce-template terraform.tfvars`. In this configuration file you will need to set:
 
 **Cluser configuration**
 - **cluster_prefix**: every resource in your tenancy will be named with this prefix
 - **KuberNow_image**: name of the image that you previously created using packer
-- **keypair_name**: name of a keypair already present in your OpenStack project (for ssh node access)
-- **private_network**: name of the network to fire up the instances on
-- **floating_ip_pool**: a floating IP pool name
 - **kubeadm_token**: a token that will be used by kubeadm, to bootstrap Kubernetes. You can run `generate_kubetoken.sh` to create a valid one.
+
+- **gce_credentials_file**: path to your service account file
+- **gce_region**: the zone for your project (e.g. "europe-west1-b")
+- **gce_project**: your project id
+
+- **ssh_key**: path to your public ssh-key to be used (for ssh node access)
+- **ssh_user**: the ssh user that will log on to the nodes (e.g. "ubuntu")
 
 **Master configuration**
 - **master_flavor**: an instance flavor for the master
@@ -47,8 +51,11 @@ Start by creating a `terraform.tfvars` file. There is a template that you can us
 
 **Edge configuration**
 - **edge_count**: number of egde nodes to be created
-- **edge_flavor**: an instance flavor for the edge nodes  
+- **edge_flavor**: an instance flavor for the edge nodes
 
+**All nodes**
+- **disk_size**: nodes disk size in GB
+  
 Once you are done with your settings you are ready to bootstrap the cluster using [Terraform](https://www.terraform.io/):
 
 ```bash
