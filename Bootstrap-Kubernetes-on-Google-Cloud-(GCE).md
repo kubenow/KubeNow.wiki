@@ -8,7 +8,7 @@ The first time you are going to deploy KubeNow, you'll have to create its cloud 
 Start by creating a `packer-conf.json` file. There is a template that you can use for your convenience: `mv packer-conf.json.gce-template packer-conf.json`. In this configuration file you will need to set:
  
 - **image_name**: the name of the image that will be created after the build (e.g. "kube-now")
-- **source_image_name**: a Ubuntu Xenial image, already present in your tenancy
+- **source_image_name**: a Ubuntu Xenial image, already present at Google Cloud
 - **account_file**: path to your service account file
 - **zone**: the zone in which to launch the instance used to create the image (e.g. "europe-west1-b")
 - **project_id**: your project id
