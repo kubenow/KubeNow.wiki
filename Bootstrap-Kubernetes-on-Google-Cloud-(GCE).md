@@ -17,7 +17,7 @@ Start by creating a `packer-conf.json` file. There is a template that you can us
 Once you are done with your settings you are ready to build KubeNow using [Packer](https://www.packer.io/):
 
 ```bash
-packer build -var-file=packer-conf.json packer/build.json
+packer build -var-file=packer-conf.json packer/build-gce.json
 ```
 
 If everything goes well, you will see the new image in the GCE web interface (Compute Engine > Images). As an alternative, you can check that the image is present using the google cloud command line client:
