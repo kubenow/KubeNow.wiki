@@ -1,17 +1,17 @@
 ## Prerequisites
 In this tutorial we assume that:
-- You have downloaded a service account file for your GCE project (Api manager > Credentials > Create credentials > Service account key)
+- You have downloaded a service account file for your GCE project: Api manager > Credentials > Create credentials > Service account key
 
 ## Step 0: Build the KubeNow image (only the first time you are deploying)
 The first time you are going to deploy KubeNow, you'll have to create its cloud image. This considerably speeds up the following bootstraps, as all of the required software will already be installed on the instances.
 
-Start by creating a `packer-conf.json` file. There is a template that you can use for your convenience: `mv packer-conf.json.template packer-conf.json`. In this configuration file you will need to set:
+Start by creating a `packer-conf.json` file. There is a template that you can use for your convenience: `mv packer-conf.json.gce-template packer-conf.json`. In this configuration file you will need to set:
  
-- **image_name**: the name of the image that will be created after the build (e.g. "KubeNow")
+- **image_name**: the name of the image that will be created after the build (e.g. "kube-now")
 - **source_image_name**: a Ubuntu Xenial image, already present in your tenancy
-- **network**: the ID of a private network, already present in your tenancy
-- **flavor**: an instance flavor to use, in order to build the image
-- **floating_ip_pool**: a floating IP pool
+- **account_file**: path to your service account file
+- **zone**: the zone in which to launch the instance used to create the image (e.g. "europe-west1-b")
+- **project_id**: your project id
 
 Once you are done with your settings you are ready to build KubeNow using [Packer](https://www.packer.io/):
 
@@ -19,10 +19,10 @@ Once you are done with your settings you are ready to build KubeNow using [Packe
 packer build -var-file=packer-conf.json packer/build.json
 ```
 
-If everything goes well, you will see the new image in the OpenStack web interface (Compute > Images). As an alternative, you can check that the image is present using the OpenStack command line client:
+If everything goes well, you will see the new image in the GCE web interface (Compute Engine > Images). As an alternative, you can check that the image is present using the google cloud command line client:
 
 ```bash
-nova image-list
+gcloud compute images list
 ```
 
 ## Step 1: Bootstrap Kubernetes
