@@ -59,8 +59,8 @@ Start by creating a `terraform.tfvars` file. There is a template that you can us
 Once you are done with your settings you are ready to bootstrap the cluster using [Terraform](https://www.terraform.io/):
 
 ```bash
-terraform get openstack # get required modules (only the first time you deploy)
-terraform apply openstack # deploy the cluster
+terraform get gce # get required modules (only the first time you deploy)
+terraform apply gce # deploy the cluster
 ```
 
 If everything goes well, something like the following message will be printed:
